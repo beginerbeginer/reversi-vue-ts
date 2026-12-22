@@ -62,7 +62,7 @@
     "prettier": "^3.10.1",
     "sass": "^1.107.1",
     "simple-git-hooks": "^2.14.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vite": "^8.3.5",
     "vite-plugin-vuetify": "^2.0.3",
     "vitest": "^4.1.12",
