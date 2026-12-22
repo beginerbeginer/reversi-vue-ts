@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # typescript-eslint と vue-tsc が TS7 で動かず、更新 PR の CI が必ず落ちるため止めている。
+    # 両方が対応したら削除する。解除条件は #414
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
