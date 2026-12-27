@@ -14,14 +14,31 @@ export default defineConfig(({ command }) => ({
   },
   test: {
     globals: true,
-    environment: "jsdom",
-    setupFiles: ["./tests/setup.ts"],
-    server: {
-      deps: {
-        inline: ["vuetify"],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "logic",
+          environment: "node",
+          include: ["tests/unit/{cpu,gameStore,reversi}/**/*.spec.ts"],
+        },
       },
-    },
-    include: ["tests/unit/**/*.spec.ts"],
+      {
+        extends: true,
+        test: {
+          name: "dom",
+          environment: "jsdom",
+          setupFiles: ["./tests/setup.ts"],
+          server: {
+            deps: {
+              inline: ["vuetify"],
+            },
+          },
+          include: ["tests/unit/**/*.spec.ts"],
+          exclude: ["tests/unit/{cpu,gameStore,reversi}/**"],
+        },
+      },
+    ],
     coverage: {
       provider: "v8",
       reporter: ["text", "lcov", "json-summary"],

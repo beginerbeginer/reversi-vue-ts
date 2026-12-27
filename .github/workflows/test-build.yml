@@ -23,4 +23,5 @@ jobs:
             test-results.json
             integration-test-results.json
             coverage/coverage-summary.json
-      - run: npm run build
+      # 型チェックは lint-check が必須チェックとして担うため、ここでは重複させない
+      - run: npx vite build
