@@ -33,4 +33,28 @@ describe("VRow", () => {
     const wrapper = mount(VRow, { props: { row, validMoves } });
     expect(wrapper.findAll("button.cell-wrapper").length).toBe(0);
   });
+
+  it("行は role='row' を持つ", () => {
+    const row = new Row(0);
+    const wrapper = mount(VRow, { props: { row, validMoves: [] } });
+    expect(wrapper.find(".d-flex").attributes("role")).toBe("row");
+  });
+
+  it("focused と同じ行のセルだけ tabindex='0' になる", () => {
+    const row = new Row(3);
+    const wrapper = mount(VRow, {
+      props: { row, validMoves: [], focused: { x: 5, y: 3 } },
+    });
+    const tabbable = wrapper.findAll('[tabindex="0"]');
+    expect(tabbable.length).toBe(1);
+    expect(tabbable[0].attributes("data-x")).toBe("5");
+  });
+
+  it("focused が別の行を指していれば tabindex='0' は無い", () => {
+    const row = new Row(3);
+    const wrapper = mount(VRow, {
+      props: { row, validMoves: [], focused: { x: 5, y: 6 } },
+    });
+    expect(wrapper.findAll('[tabindex="0"]').length).toBe(0);
+  });
 });
