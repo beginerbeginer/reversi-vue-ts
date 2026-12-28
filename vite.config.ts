@@ -12,6 +12,13 @@ export default defineConfig(({ command }) => ({
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },
+  server: {
+    // 起動時に全画面を先に変換しておく。初回アクセス時に依存が見つかると Vite が
+    // ページを再読み込みし、E2E の検査中に重なるとテストが不安定になるため
+    warmup: {
+      clientFiles: ["./src/main.ts", "./src/**/*.vue"],
+    },
+  },
   test: {
     globals: true,
     environment: "jsdom",
