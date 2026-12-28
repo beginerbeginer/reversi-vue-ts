@@ -63,7 +63,7 @@
     "sass": "^1.107.1",
     "simple-git-hooks": "^2.14.0",
     "typescript": "^6.0.3",
-    "vite": "^8.3.5",
+    "vite": "^8.4.6",
     "vite-plugin-vuetify": "^2.0.3",
     "vitest": "^4.1.12",
     "vue-tsc": "^3.4.3"
