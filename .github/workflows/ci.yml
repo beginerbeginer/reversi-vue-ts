@@ -1,37 +1,16 @@
 name: CI
+# paths フィルタは付けない。lint-check と test-build は main の必須チェックであり、
+# パスフィルタで起動しなかったワークフローのチェックは作られず Pending のまま残るため、
+# 対象外のファイルだけを変更した PR が永久にマージできなくなる（#424）。
+# ジョブ単位のスキップなら skipped が成功扱いになるが、ワークフロー単位では救えない。
+# 別ワークフローで同名の成功を報告する手もあるが、paths-ignore は変更ファイルが
+# 全部一致したときしか抑止しないため、コードと設定を同時に変えた PR で同名チェックが
+# 二重になり、本物の失敗を空ジョブの成功が覆い隠しかねない
 on:
   push:
     branches: [main]
-    paths:
-      - "src/**"
-      - "tests/**"
-      - "package.json"
-      - "package-lock.json"
-      - "vite.config.ts"
-      - "vitest.integration.config.ts"
-      - "tsconfig*.json"
-      # フラットコンフィグ移行後の実ファイル名。.eslintrc* は既に存在しない
-      - "eslint.config.*"
-      - "knip.json"
-      - ".github/workflows/ci.yml"
-      - ".github/workflows/lint-check.yml"
-      - ".github/workflows/test-build.yml"
   pull_request:
     branches: [main]
-    paths:
-      - "src/**"
-      - "tests/**"
-      - "package.json"
-      - "package-lock.json"
-      - "vite.config.ts"
-      - "vitest.integration.config.ts"
-      - "tsconfig*.json"
-      # フラットコンフィグ移行後の実ファイル名。.eslintrc* は既に存在しない
-      - "eslint.config.*"
-      - "knip.json"
-      - ".github/workflows/ci.yml"
-      - ".github/workflows/lint-check.yml"
-      - ".github/workflows/test-build.yml"
 
 jobs:
   # audit / type-check / lint を直列で実行（軽量グループ、〜20秒）
