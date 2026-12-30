@@ -5,6 +5,13 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # 本番依存だけ fix にする。release-please は feat / fix / deps しかリリース対象に
+    # しないため、既定の chore(deps) では配信されるアプリの更新がバージョンにも
+    # CHANGELOG にも残らない。開発依存はビルドとテストにしか影響しないので chore のまま
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
   - package-ecosystem: github-actions
     directory: /
     schedule:

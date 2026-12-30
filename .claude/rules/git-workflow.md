@@ -27,6 +27,26 @@
 
 例: `fix(board): shouldPass が両者パス時にゲームを終了しない問題を修正する`
 
+### 依存更新の type
+
+release-please は `feat` / `fix` / `deps` しかリリース対象にしない。`chore` で書くと
+バージョンも CHANGELOG も動かず、いつ直したかを後から辿れなくなる。
+
+**脆弱性修正は、対象が本番・開発・間接依存のどれであっても `fix(deps)` で書くこと。**
+`npm audit` を通すための lockfile だけの修正も同じ。開発依存だからという理由で `chore` に
+するとリリースされず、修正時期が記録に残らない。
+
+| 変更 | type |
+|------|------|
+| 脆弱性修正（lockfile のみの修正を含む） | `fix(deps)` |
+| 本番依存（`dependencies`）のバージョン更新 | `fix(deps)` |
+| 開発依存（`devDependencies`）のバージョン更新 | `chore(deps-dev)` |
+
+Dependabot の PR には `.github/dependabot.yml` の `commit-message` で自動的に prefix が付くが、
+**それが見るのは `dependencies` か `devDependencies` かだけで、脆弱性かどうかは見ない**。
+開発依存の脆弱性更新は `chore(deps-dev)` になりリリースされないため、急ぐ場合は
+手動で `fix(deps)` のコミットを作ること。
+
 ## gh コマンドのエイリアス
 
 `.claude/skills/` 配下の各スキルはこのエイリアスを前提に手順を書いている。
